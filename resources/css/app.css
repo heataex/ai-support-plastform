@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --app-canvas: #f3f0e9;
+    --app-paper: #fffefa;
+    --app-ink: #263a3c;
+    --app-muted: #687879;
+    --app-line: #e5dfd4;
+    --app-teal: #24766d;
+    --app-teal-dark: #195e57;
+    --app-teal-soft: #e8f3ef;
+    --app-clay: #c96e52;
+    --app-clay-soft: #fbede7;
+    --app-gold: #d3a54f;
+}
+
+@layer base {
+    html {
+        @apply scroll-smooth;
+    }
+
+    body {
+        color: var(--app-ink);
+        background-color: var(--app-canvas);
+        @apply antialiased;
+    }
+
+    ::selection {
+        color: var(--app-ink);
+        background-color: #f0d7a6;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    .app-button-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 0;
+        border-radius: 0.875rem;
+        padding: 0.75rem 1.25rem;
+        color: #fffefa;
+        background-color: var(--app-teal);
+        box-shadow: 0 8px 18px -10px rgb(25 94 87 / 55%);
+        font-size: 0.875rem;
+        font-weight: 700;
+        transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .app-button-primary:hover {
+        transform: translateY(-1px);
+        background-color: var(--app-teal-dark);
+        box-shadow: 0 12px 22px -12px rgb(25 94 87 / 65%);
+    }
+
+    .app-button-primary:focus-visible {
+        outline: 3px solid rgb(36 118 109 / 28%);
+        outline-offset: 2px;
+    }
+
+    .app-button-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--app-line);
+        border-radius: 0.875rem;
+        padding: 0.75rem 1.25rem;
+        color: var(--app-ink);
+        background-color: var(--app-paper);
+        font-size: 0.875rem;
+        font-weight: 700;
+        transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .app-button-secondary:hover {
+        border-color: #b8d5ca;
+        background-color: #f7f5ef;
+    }
+
+    .app-button-secondary:focus-visible {
+        outline: 3px solid rgb(36 118 109 / 18%);
+        outline-offset: 2px;
+    }
+
+    .app-control {
+        border-color: var(--app-line);
+        border-radius: 0.875rem;
+        color: var(--app-ink);
+        background-color: var(--app-paper);
+    }
+
+    .app-control:focus {
+        border-color: var(--app-teal);
+        outline: none;
+        box-shadow: 0 0 0 3px rgb(36 118 109 / 14%);
+    }
+}
+
+.conversation-scrollbar {
+    scrollbar-color: #c7c1b6 transparent;
+    scrollbar-width: thin;
+}
+
+.conversation-scrollbar::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+.conversation-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: #c7c1b6;
+}
+
+.conversation-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-canvas {
+    background-color: #f6f4ee;
+}

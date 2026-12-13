@@ -1,0 +1,58 @@
+#ai-support-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2147483000;
+    font-family: Arial, sans-serif;
+}
+
+#ai-support-widget .ai-support-launcher {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: #203735;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(32, 55, 53, .28);
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+#ai-support-widget .ai-support-launcher:hover {
+    background: #31534f;
+    transform: translateY(-2px);
+}
+
+#ai-support-widget .ai-support-frame {
+    position: absolute;
+    right: 0;
+    bottom: 76px;
+    width: 380px;
+    height: 560px;
+    border: none;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, .18);
+    display: none;
+}
+
+#ai-support-widget .ai-support-frame.is-open {
+    display: block;
+}
+
+@media (max-width: 480px) {
+    #ai-support-widget {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    #ai-support-widget .ai-support-frame {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+}

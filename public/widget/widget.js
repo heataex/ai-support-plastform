@@ -1,0 +1,11 @@
+(function(){(function(){"use strict";let e=document.currentScript;if(!e){console.error(`[AI Support] Không tìm thấy thẻ script.`);return}let t=e.dataset.widgetKey;if(!t){console.error(`[AI Support] Thiếu data-widget-key.`);return}if(document.getElementById(`ai-support-widget`))return;let n=new URL(e.src),r=new URL(`../`,n);if(!document.getElementById(`ai-support-widget-stylesheet`)){let e=document.createElement(`link`);e.id=`ai-support-widget-stylesheet`,e.rel=`stylesheet`,e.href=new URL(`widget/widget.css`,r).toString(),document.head.appendChild(e)}let i=document.createElement(`div`);i.id=`ai-support-widget`;let a=document.createElement(`button`);a.type=`button`,a.className=`ai-support-launcher`,a.setAttribute(`aria-label`,`Mở hộp thoại hỗ trợ`),a.setAttribute(`aria-expanded`,`false`);let o=`
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true" focusable="false">
+            <path d="M20.4 11.5a8.4 8.4 0 0 1-8.4 8.4 8.6 8.6 0 0 1-3.8-.9l-3.8 1 1-3.7a8.4 8.4 0 1 1 15-4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="9.4" r="2" fill="#e9a17e"/>
+            <path d="M8.5 15.5c.6-1.6 1.8-2.4 3.5-2.4s2.9.8 3.5 2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+    `;a.innerHTML=o;let s=document.createElement(`iframe`);s.className=`ai-support-frame`,s.title=`AI Support Chat`,s.src=`about:blank`,s.allow=`clipboard-write`,i.appendChild(s),i.appendChild(a),document.body.appendChild(i);let c=!1;a.addEventListener(`click`,function(){c=!c,c?(s.src=new URL(`widget/frame?key=${encodeURIComponent(t)}`,r).toString(),s.classList.add(`is-open`),a.innerHTML=`
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false">
+            <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    `,a.setAttribute(`aria-label`,`Đóng hộp thoại hỗ trợ`),a.setAttribute(`aria-expanded`,`true`)):(s.classList.remove(`is-open`),a.innerHTML=o,a.setAttribute(`aria-label`,`Mở hộp thoại hỗ trợ`),a.setAttribute(`aria-expanded`,`false`))}),console.log(`[AI Support] Widget initialized.`)})()})();

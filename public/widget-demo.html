@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo nhúng AI Support Widget</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #233331;
+            background: #f4f2ec;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 18px max(24px, calc((100% - 1080px) / 2));
+            color: #f8f6ef;
+            background: #203735;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+
+        .site-header span {
+            color: #d7dfd9;
+            font-size: 14px;
+        }
+
+        main {
+            width: min(100% - 32px, 960px);
+            margin: 56px auto;
+        }
+
+        .hero,
+        .demo-panel,
+        .product-card {
+            border: 1px solid #e4e0d5;
+            border-radius: 22px;
+            background: #fffefa;
+            box-shadow: 0 14px 40px rgb(35 51 49 / 6%);
+        }
+
+        .hero {
+            padding: clamp(28px, 6vw, 64px);
+            background:
+                radial-gradient(circle at 90% 15%, rgb(216 166 100 / 20%), transparent 32%),
+                #fffefa;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: #a9563e;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 650px;
+            margin: 0;
+            font-size: clamp(34px, 6vw, 58px);
+            line-height: 1.08;
+            letter-spacing: -.045em;
+        }
+
+        .hero-copy {
+            max-width: 610px;
+            margin: 18px 0 0;
+            color: #64716e;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .demo-panel {
+            margin-top: 24px;
+            padding: clamp(22px, 4vw, 34px);
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .description {
+            margin: 8px 0 22px;
+            color: #64716e;
+            line-height: 1.6;
+        }
+
+        form {
+            display: flex;
+            align-items: end;
+            gap: 12px;
+        }
+
+        label {
+            display: grid;
+            flex: 1;
+            gap: 8px;
+            color: #465653;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            min-height: 48px;
+            padding: 0 14px;
+            border: 1px solid #d8d8ce;
+            border-radius: 11px;
+            color: #233331;
+            font: inherit;
+        }
+
+        input:focus {
+            border-color: #3e7469;
+            outline: 3px solid rgb(62 116 105 / 16%);
+        }
+
+        button {
+            min-height: 48px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 11px;
+            color: #fffefa;
+            background: #a9563e;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8f4633;
+        }
+
+        .status {
+            min-height: 22px;
+            margin: 14px 0 0;
+            color: #64716e;
+            font-size: 13px;
+        }
+
+        .embed-snippet {
+            display: block;
+            overflow-wrap: anywhere;
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            color: #dce8e1;
+            background: #203735;
+            font: 12px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+        }
+
+        .product-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 24px;
+            padding: 22px 26px;
+        }
+
+        .product-card p {
+            margin: 7px 0 0;
+            color: #64716e;
+            line-height: 1.6;
+        }
+
+        .price {
+            flex: 0 0 auto;
+            color: #a9563e;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                padding: 16px;
+            }
+
+            .site-header span {
+                font-size: 12px;
+            }
+
+            main {
+                margin-top: 24px;
+            }
+
+            form,
+            .product-card {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .product-card {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">MỘC STUDIO</div>
+        <span>Trang mẫu để thử hỗ trợ trực tuyến</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">Demo website</p>
+            <h1>Một trải nghiệm mua sắm dễ chịu, bắt đầu từ hỗ trợ nhanh chóng.</h1>
+            <p class="hero-copy">
+                Đây là trang HTML tĩnh mẫu để kiểm tra widget trên một website bên ngoài.
+                Nhập public key của website trong trang quản trị, sau đó mở biểu tượng chat ở góc dưới bên phải.
+            </p>
+        </section>
+
+        <section class="demo-panel" aria-labelledby="widget-demo-title">
+            <h2 id="widget-demo-title">Thử nhúng AI Support Widget</h2>
+            <p class="description">
+                Lấy public key tại Quản trị → Website chat. Key này được thiết kế để dùng ở trình duyệt.
+            </p>
+
+            <form id="widget-demo-form">
+                <label for="widget-public-key">
+                    Public key
+                    <input
+                        id="widget-public-key"
+                        name="widget-public-key"
+                        type="text"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="Dán public key của website vào đây"
+                        required
+                    >
+                </label>
+                <button type="submit">Tải widget</button>
+            </form>
+
+            <p class="status" id="widget-status" role="status" aria-live="polite">
+                Chưa tải widget. Điền public key để bắt đầu.
+            </p>
+
+            <code class="embed-snippet" id="embed-snippet"></code>
+        </section>
+
+        <article class="product-card">
+            <div>
+                <strong>Bộ ấm trà gốm thủ công</strong>
+                <p>Sản phẩm mẫu để bạn thử mở chat và gửi tin nhắn.</p>
+            </div>
+            <span class="price">890.000₫</span>
+        </article>
+    </main>
+
+    <script>
+        const demoForm = document.getElementById('widget-demo-form');
+        const publicKeyInput = document.getElementById('widget-public-key');
+        const statusMessage = document.getElementById('widget-status');
+        const embedSnippet = document.getElementById('embed-snippet');
+        const widgetScriptUrl = new URL('./widget/widget.js', window.location.href).href;
+
+        function updateEmbedSnippet() {
+            const snippet = document.createElement('script');
+            snippet.src = widgetScriptUrl;
+            snippet.dataset.widgetKey = publicKeyInput.value.trim() || 'YOUR_PUBLIC_KEY';
+            snippet.async = true;
+            embedSnippet.textContent = snippet.outerHTML;
+        }
+
+        publicKeyInput.addEventListener('input', updateEmbedSnippet);
+        updateEmbedSnippet();
+
+        demoForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const publicKey = publicKeyInput.value.trim();
+
+            if (!publicKey) {
+                statusMessage.textContent = 'Vui lòng nhập public key của website.';
+                publicKeyInput.focus();
+                return;
+            }
+
+            document.getElementById('ai-support-widget')?.remove();
+            document.getElementById('ai-support-widget-script')?.remove();
+
+            const widgetScript = document.createElement('script');
+            widgetScript.id = 'ai-support-widget-script';
+            widgetScript.src = widgetScriptUrl;
+            widgetScript.dataset.widgetKey = publicKey;
+            widgetScript.async = true;
+            widgetScript.onload = () => {
+                statusMessage.textContent = 'Widget đã tải. Bấm nút chat ở góc dưới bên phải để kiểm tra.';
+            };
+            widgetScript.onerror = () => {
+                statusMessage.textContent = 'Không tải được widget. Hãy kiểm tra ứng dụng đang chạy và thử lại.';
+            };
+
+            statusMessage.textContent = 'Đang tải widget…';
+            document.body.appendChild(widgetScript);
+        });
+    </script>
+</body>
+</html>
