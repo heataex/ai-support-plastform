@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout> .
     <div class="min-h-[calc(100vh-4.5rem)] bg-[var(--app-canvas)]">
         <div class="mx-auto max-w-[1480px] px-4 py-8 sm:px-6 sm:py-11 lg:px-8">
             <header class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
